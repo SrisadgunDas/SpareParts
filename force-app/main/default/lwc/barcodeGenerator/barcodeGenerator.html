@@ -1,0 +1,40 @@
+<template>
+    <lightning-card title="QR Code Scanner" icon-name="utility:scan">
+        <div class="scanner" data-id="scanner"></div>
+
+        <!-- Mobile fallback: native camera capture -->
+        <div class="mobile-fallback" if:true={isMobile}>
+            <input type="file" accept="image/*" capture="environment" class="camera-input" onchange={handleFileChange} style="display:none" />
+            <button type="button" onclick={openCamera}>Use Camera</button>
+        </div>
+
+        <!-- If inside Salesforce mobile app webview, prompt user to open in external browser -->
+        <template if:true={isInApp}>
+            <div class="inapp-help">
+                <p>Camera may be blocked inside the Salesforce app. For best results, open this page in your mobile browser (menu → Open in Browser).</p>
+                <button type="button" onclick={copyUrlAndExplain}>Copy page URL & instructions</button>
+            </div>
+        </template>
+
+        <template if:true={fallbackUrl}>
+            <div class="fallback-url">
+                <p class="small">If automatic copy failed, tap & hold the URL below to copy it or press Copy:</p>
+                <div class="url-box" style="word-break:break-all;">{fallbackUrl}</div>
+                <button type="button" onclick={copyFallbackUrl}>Copy URL</button>
+            </div>
+        </template>
+
+        <template if:true={product}>
+            <div class="product-details">
+                <p><strong>Name:</strong> {product.Name}</p>
+                <p><strong>Code:</strong> {product.ProductCode}</p>
+                <p><strong>Description:</strong> {product.Description}</p>
+                <p><strong>Price:</strong> {product.UnitPrice}</p>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <p class="error">{error}</p>
+        </template>
+    </lightning-card>
+</template>
